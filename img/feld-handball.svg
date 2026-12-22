@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 440 240" preserveAspectRatio="xMidYMid slice" role="img">
+<title>Handballfeld, 40 mal 20 Meter</title>
+<defs>
+<pattern id="holz" width="46" height="150" patternUnits="userSpaceOnUse">
+<path fill="#e3ad6c" d="M0 0H46V150H0Z"/><path fill="#dda25d" d="M0 0H11.5V96H0ZM23 40H34.5V150H23Z"/><path fill="#e9b87b" d="M11.5 62H23V150H11.5ZM34.5 0H46V70H34.5Z"/>
+<path stroke="#5e340a" stroke-opacity=".16" stroke-width=".5" d="M0 0V150M11.5 0V150M23 0V150M34.5 0V150M0 96H11.5M23 40H34.5M11.5 62H23M34.5 70H46"/></pattern>
+</defs>
+<path fill="url(#holz)" d="M-120 -120H520V320H-120Z"/>
+<g fill="none" stroke="#cf2a1c" stroke-width="3">
+<path d="M0 0H400V200H0ZM200 0V200"/>
+<path d="M0 25A60 60 0 0 1 60 85V115A60 60 0 0 1 0 175M400 25A60 60 0 0 0 340 85V115A60 60 0 0 0 400 175M70 95V105M330 95V105"/>
+<path stroke-dasharray="7 6" d="M29.6 0A90 90 0 0 1 90 85V115A90 90 0 0 1 29.6 200M370.4 0A90 90 0 0 0 310 85V115A90 90 0 0 0 370.4 200"/>
+<path stroke-width="5" d="M0 85V115M400 85V115"/>
+</g>
+</svg>

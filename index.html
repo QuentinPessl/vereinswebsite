@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de-AT">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>TV Brunnfeld</title>
+		<meta name="description" content="Turnverein Brunnfeld: Turnen, Volleyball, Handball, Basketball und Badminton. Trainingszeiten, Termine und Mitgliedschaft." />
+		<link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="css/style.css" />
+		<script>
+			document.documentElement.classList.add('js');
+		</script>
+		<script src="js/daten.js" defer></script>
+		<script src="js/main.js" defer></script>
+	</head>
+	<body>
+		<a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+		<header class="kopf">
+			<a class="marke" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40" />TV Brunnfeld</a>
+			<button class="menueknopf" type="button" aria-expanded="false" aria-controls="navi">Menü</button>
+			<nav class="navi" id="navi" aria-label="Hauptmenü">
+				<ul>
+					<li><a href="sport.html">Sport</a></li>
+					<li><a href="termine.html">Termine</a></li>
+					<li><a href="verein.html">Verein</a></li>
+					<li><a href="mitglied.html">Mitglied werden</a></li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main id="inhalt">
+			<div class="parkett aufmacher">
+				<img src="img/halle.svg" alt="Hallenboden von oben mit bunten Spielfeldlinien, zwei Bällen und einer Turnmatte" width="300" height="244" />
+				<div class="aufmacher-text">
+					<h1>Turnverein Brunnfeld</h1>
+					<p>Turnen, Handball, Basketball, Volleyball und Badminton in der Sporthalle am Auweg. Zwei Schnuppertrainings sind gratis.</p>
+					<div class="knoepfe">
+						<a class="knopf" href="sport.html">Training finden</a>
+						<a class="knopf offen" href="mitglied.html">Mitglied werden</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="band zwei">
+				<section data-heute>
+					<h2>Nächstes Training</h2>
+					<div data-inhalt><noscript><p>Für diese Übersicht muss JavaScript eingeschaltet sein. Auskunft gibt es auch unter <a href="tel:+435550100">+43 555 01 00</a>.</p></noscript></div>
+					<p class="abstand"><a href="sport.html">Ganzer Trainingsplan</a></p>
+				</section>
+				<section>
+					<h2>Nächste Termine</h2>
+					<ul class="termine abstand" data-anzahl="3"></ul>
+					<p class="abstand"><a href="termine.html">Alle Termine</a></p>
+				</section>
+			</div>
+
+			<section class="band parkett">
+				<h2>Fünf Sportarten, ein Hallenboden</h2>
+				<ul class="felder">
+					<li>
+						<a href="sport.html?sport=handball">
+							<img src="img/feld-handball.svg" alt="" width="440" height="240" />
+							<span><strong>Handball</strong>Von den Minis bis zur U16</span>
+						</a>
+					</li>
+					<li>
+						<a href="sport.html?sport=turnen">
+							<img src="img/feld-turnen.svg" alt="" width="440" height="240" />
+							<span><strong>Turnen</strong>Vom Eltern-Kind-Turnen bis 50 plus</span>
+						</a>
+					</li>
+					<li>
+						<a href="sport.html?sport=basketball">
+							<img src="img/feld-basketball.svg" alt="" width="440" height="240" />
+							<span><strong>Basketball</strong>U12, U14 und Hobbyrunde</span>
+						</a>
+					</li>
+					<li>
+						<a href="sport.html?sport=volleyball">
+							<img src="img/feld-volleyball.svg" alt="" width="440" height="240" />
+							<span><strong>Volleyball</strong>Jugend, Damen und Mixed</span>
+						</a>
+					</li>
+					<li>
+						<a href="sport.html?sport=badminton">
+							<img src="img/feld-badminton.svg" alt="" width="440" height="240" />
+							<span><strong>Badminton</strong>Jugend und Hobby</span>
+						</a>
+					</li>
+				</ul>
+				<p class="abstand">Alle Felder sind im selben Maßstab gezeichnet.</p>
+			</section>
+
+			<section class="band blau">
+				<h2>Ein Beitrag, alle Sportarten</h2>
+				<dl class="preise">
+					<div><dt>Kinder und Jugend</dt><dd class="betrag">75 €</dd><dd>pro Jahr, bis 18</dd></div>
+					<div><dt>Erwachsene</dt><dd class="betrag">120 €</dd><dd>pro Jahr</dd></div>
+					<div><dt>Familie</dt><dd class="betrag">195 €</dd><dd>pro Jahr, alle im Haushalt</dd></div>
+					<div><dt>Unterstützend</dt><dd class="betrag">30 €</dd><dd>pro Jahr, ohne Training</dd></div>
+				</dl>
+				<div class="knoepfe"><a class="knopf" href="mitglied.html">So wirst du Mitglied</a></div>
+			</section>
+		</main>
+
+		<footer class="band fuss">
+			<div>
+				<strong>Turnverein Brunnfeld</strong>
+				Sporthalle am Auweg<br />
+				Auweg 4, 4999 Brunnfeld
+			</div>
+			<div>
+				<strong>Kontakt</strong>
+				<ul>
+					<li><a href="mailto:office@tv-brunnfeld.example">office@tv-brunnfeld.example</a></li>
+					<li><a href="tel:+435550100">+43 555 01 00</a></li>
+				</ul>
+			</div>
+			<div>
+				<strong>Rechtliches</strong>
+				<ul>
+					<li><a href="impressum.html">Impressum</a></li>
+					<li><a href="datenschutz.html">Datenschutz</a></li>
+				</ul>
+			</div>
+			<p class="beispiel">Beispielwebsite: Verein, Personen, Termine und Preise sind erfunden.</p>
+		</footer>
+	</body>
+</html>

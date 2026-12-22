@@ -1,0 +1,842 @@
+/* ---------------------------------------------------------------
+   TV Brunnfeld – Gestaltung
+   Idee: der Hallenboden. Ahornparkett als Grundfarbe, jede Sportart
+   hat die Farbe ihrer Spielfeldlinien. Farben hier zentral ändern.
+   --------------------------------------------------------------- */
+:root {
+	color-scheme: light;
+
+	--ahorn: #e3ad6c;
+	--papier: #ffffff;
+	--tinte: #1d1710;
+	--tinte-leise: #5f564b;
+	--trennlinie: #e2dbd0;
+	--akzent: #0b4fc4;
+	--akzent-dunkel: #083a92;
+
+	/* Linienfarben der Sportarten (auch in img/feld-*.svg verwendet) */
+	--turnen: #7a2e8e;
+	--volleyball: #0b4fc4;
+	--handball: #cf2a1c;
+	--basketball: #17130f;
+	--badminton: #0a7a3d;
+
+	/* Systemschriften: keine Schrift wird von fremden Servern geladen */
+	--schrift-titel: Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+	--schrift-text: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+
+	--rand: max(5vw, 16px);
+	--breite: 1200px;
+}
+
+/* ---------- Grundlagen ---------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+html {
+	scroll-padding-top: 88px;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--papier);
+	color: var(--tinte);
+	font: 1.0625rem/1.6 var(--schrift-text);
+	overflow-x: clip;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+h1,
+h2,
+h3 {
+	margin: 0;
+	font-family: var(--schrift-titel);
+	font-weight: 700;
+	line-height: 1.08;
+	text-wrap: balance;
+	hyphens: auto;
+	overflow-wrap: break-word;
+}
+
+h1 {
+	font-size: clamp(2.4rem, 5.4vw, 4rem);
+}
+
+h2 {
+	font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+}
+
+h3 {
+	font-size: 1.3rem;
+}
+
+p {
+	margin: 0;
+	max-width: 64ch;
+}
+
+a {
+	color: var(--akzent);
+	text-underline-offset: 0.18em;
+}
+
+a:hover {
+	color: var(--akzent-dunkel);
+	text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+	outline: 3px solid var(--akzent);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+.sprunglink {
+	position: absolute;
+	left: 16px;
+	top: -100px;
+	z-index: 20;
+	padding: 12px 18px;
+	background: var(--tinte);
+	color: #fff;
+}
+
+.sprunglink:focus {
+	top: 12px;
+	color: #fff;
+}
+
+/* ---------- Bänder: volle Breite, Inhalt begrenzt ---------- */
+.band {
+	padding-block: clamp(44px, 6vw, 88px);
+	padding-inline: max(var(--rand), calc((100% - var(--breite)) / 2));
+}
+
+.band > h2 {
+	margin-bottom: clamp(20px, 2.6vw, 32px);
+}
+
+.parkett {
+	background: var(--ahorn) url('../img/parkett.svg');
+}
+
+.parkett .leise,
+.parkett p a {
+	color: var(--tinte);
+}
+
+.blau {
+	background: var(--akzent);
+	color: #fff;
+}
+
+.blau a:not(.knopf) {
+	color: #fff;
+}
+
+.blau :focus-visible,
+.fuss :focus-visible {
+	outline-color: #fff;
+}
+
+.zwei {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(36px, 6vw, 88px);
+}
+
+.zwei h2 {
+	margin-bottom: 18px;
+}
+
+.leise {
+	color: var(--tinte-leise);
+}
+
+.band .abstand {
+	margin-top: 24px;
+}
+
+/* ---------- Knöpfe ---------- */
+.knoepfe {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 28px;
+}
+
+.knopf {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 10px 22px;
+	border: 2px solid var(--tinte);
+	border-radius: 4px;
+	background: var(--tinte);
+	color: #fff;
+	font: 600 1.0625rem/1.2 var(--schrift-titel);
+	text-decoration: none;
+}
+
+.knopf:hover {
+	background: #3a3025;
+	color: #fff;
+}
+
+.knopf.offen {
+	background: transparent;
+	color: var(--tinte);
+}
+
+.knopf.offen:hover {
+	background: var(--tinte);
+	color: #fff;
+}
+
+.blau .knopf {
+	border-color: #fff;
+	background: #fff;
+	color: var(--akzent-dunkel);
+}
+
+.blau .knopf:hover {
+	background: transparent;
+	color: #fff;
+}
+
+/* ---------- Kopfzeile ---------- */
+.kopf {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	min-height: 72px;
+	padding-inline: max(var(--rand), calc((100% - var(--breite)) / 2));
+	background: var(--papier);
+	border-bottom: 1px solid var(--trennlinie);
+}
+
+.marke {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 48px;
+	color: var(--tinte);
+	font: 700 1.3rem/1 var(--schrift-titel);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.marke:hover {
+	color: var(--tinte);
+}
+
+.navi ul {
+	display: flex;
+	gap: clamp(14px, 2.2vw, 30px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.navi a {
+	display: flex;
+	align-items: center;
+	min-height: 48px;
+	color: var(--tinte);
+	font: 600 1.0625rem/1.2 var(--schrift-titel);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.navi a:hover {
+	color: var(--akzent);
+}
+
+.navi a[aria-current] {
+	box-shadow: inset 0 -4px var(--akzent);
+}
+
+.menueknopf {
+	display: none;
+	min-height: 48px;
+	padding: 8px 18px;
+	border: 2px solid var(--tinte);
+	border-radius: 4px;
+	background: none;
+	color: var(--tinte);
+	font: 600 1.0625rem/1 var(--schrift-titel);
+	cursor: pointer;
+}
+
+/* ---------- Startseite: Aufmacher ---------- */
+.aufmacher {
+	position: relative;
+	display: grid;
+	align-items: center;
+	min-height: clamp(460px, 68vh, 660px);
+	padding-inline: max(var(--rand), calc((100% - var(--breite)) / 2));
+	overflow: hidden;
+}
+
+.aufmacher-text {
+	position: relative;
+	width: 42%;
+	padding-block: 48px;
+}
+
+.aufmacher-text p {
+	margin-top: 20px;
+	font-size: 1.1875rem;
+}
+
+.aufmacher img {
+	position: absolute;
+	inset: 0 0 0 auto;
+	width: 54%;
+	height: 100%;
+	object-fit: cover;
+	object-position: left center;
+}
+
+/* ---------- Unterseiten: Titelband ---------- */
+.titelband {
+	padding-block: clamp(40px, 5.5vw, 76px);
+}
+
+.titelband p {
+	margin-top: 16px;
+	font-size: 1.1875rem;
+}
+
+/* ---------- Heute in der Halle ---------- */
+.zeilen {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.zeilen li {
+	display: grid;
+	grid-template-columns: 8.2em minmax(0, 1fr);
+	gap: 16px;
+	padding-block: 14px;
+	border-top: 1px solid var(--trennlinie);
+}
+
+.zeilen li:last-child {
+	border-bottom: 1px solid var(--trennlinie);
+}
+
+.zeit {
+	font-family: var(--schrift-titel);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.gruppe {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	font-weight: 600;
+}
+
+.gruppe::before {
+	content: '';
+	flex: none;
+	width: 13px;
+	height: 13px;
+	background: var(--farbe);
+}
+
+.klein {
+	display: block;
+	color: var(--tinte-leise);
+	font-size: 0.9375rem;
+}
+
+.hinweis {
+	margin-bottom: 20px;
+	padding: 14px 18px;
+	background: #fbeedd;
+}
+
+[data-sport='turnen'] {
+	--farbe: var(--turnen);
+}
+[data-sport='volleyball'] {
+	--farbe: var(--volleyball);
+}
+[data-sport='handball'] {
+	--farbe: var(--handball);
+}
+[data-sport='basketball'] {
+	--farbe: var(--basketball);
+}
+[data-sport='badminton'] {
+	--farbe: var(--badminton);
+}
+
+/* ---------- Termine ---------- */
+.termine {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.termine li {
+	display: grid;
+	grid-template-columns: 92px minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+	padding-block: 18px;
+	border-top: 1px solid var(--trennlinie);
+}
+
+.termine li:last-child {
+	border-bottom: 1px solid var(--trennlinie);
+}
+
+.datum {
+	font-family: var(--schrift-titel);
+	line-height: 1.15;
+}
+
+.datum b {
+	display: block;
+	font-size: 2.5rem;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.termine-gross li {
+	grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.2fr);
+	gap: 28px;
+	padding-block: 28px;
+}
+
+.termine-gross .datum b {
+	font-size: 3.6rem;
+}
+
+/* ---------- Sportarten ---------- */
+.felder {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.felder li {
+	grid-column: span 2;
+}
+
+.felder li:nth-child(-n + 2) {
+	grid-column: span 3;
+}
+
+.felder a {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	background: var(--papier);
+	color: var(--tinte);
+	text-decoration: none;
+}
+
+.felder img {
+	width: 100%;
+	aspect-ratio: 2 / 1;
+	object-fit: cover;
+	border: 6px solid var(--papier);
+	border-bottom: 0;
+}
+
+.felder li:nth-child(-n + 2) img {
+	aspect-ratio: 2.4 / 1;
+}
+
+.felder span {
+	padding: 14px 20px 20px;
+}
+
+.felder strong {
+	display: block;
+	font: 700 1.45rem/1.2 var(--schrift-titel);
+}
+
+.felder a:hover strong {
+	text-decoration: underline;
+	text-decoration-thickness: 3px;
+	text-underline-offset: 0.2em;
+}
+
+/* ---------- Trainingsplan ---------- */
+.filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px 40px;
+	margin-bottom: 28px;
+}
+
+.filter fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.filter legend {
+	margin-bottom: 8px;
+	padding: 0;
+	font-weight: 600;
+}
+
+.auswahl {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.auswahl button {
+	min-height: 44px;
+	padding: 8px 16px;
+	border: 2px solid var(--tinte);
+	border-radius: 4px;
+	background: transparent;
+	color: var(--tinte);
+	font: 600 1rem/1.2 var(--schrift-titel);
+	cursor: pointer;
+}
+
+.auswahl button:hover {
+	background: rgb(255 255 255 / 0.45);
+}
+
+.auswahl button[aria-pressed='true'] {
+	background: var(--tinte);
+	color: #fff;
+}
+
+.woche {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 14px;
+	margin-top: 16px;
+}
+
+.woche h3 {
+	padding-bottom: 10px;
+	border-bottom: 3px solid var(--tinte);
+}
+
+.woche ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.woche li {
+	margin-top: 10px;
+	padding: 14px 16px 16px;
+	background: var(--papier);
+}
+
+.woche .kein {
+	padding: 14px 0;
+	background: none;
+}
+
+.sportart {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: clamp(24px, 4vw, 56px);
+	align-items: center;
+	padding-block: 32px;
+	border-top: 1px solid var(--trennlinie);
+}
+
+.sportart p {
+	margin-top: 12px;
+}
+
+/* ---------- Verein, Mitgliedschaft, Kontakt ---------- */
+.preise {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 24px;
+	margin: 0;
+}
+
+.preise div {
+	padding-top: 16px;
+	border-top: 3px solid currentColor;
+}
+
+.preise dt {
+	font-weight: 600;
+}
+
+.preise dd {
+	margin: 0;
+}
+
+.preise .betrag {
+	margin-top: 6px;
+	font: 700 clamp(2.4rem, 4.6vw, 3.6rem)/1 var(--schrift-titel);
+	font-variant-numeric: tabular-nums;
+}
+
+.schritte {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: schritt;
+}
+
+.schritte li {
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr);
+	padding-block: 18px;
+	border-top: 1px solid var(--trennlinie);
+	counter-increment: schritt;
+}
+
+.schritte li::before {
+	content: counter(schritt);
+	font: 700 2.4rem/1 var(--schrift-titel);
+	color: var(--akzent);
+}
+
+details {
+	border-top: 1px solid var(--trennlinie);
+}
+
+details:last-of-type {
+	border-bottom: 1px solid var(--trennlinie);
+}
+
+summary {
+	padding-block: 16px;
+	font: 600 1.15rem/1.35 var(--schrift-titel);
+	cursor: pointer;
+}
+
+details p {
+	padding-bottom: 20px;
+}
+
+.chronik {
+	margin: 0;
+}
+
+.chronik div {
+	display: grid;
+	grid-template-columns: 110px minmax(0, 1fr);
+	gap: 20px;
+	padding-block: 16px;
+	border-top: 1px solid var(--trennlinie);
+}
+
+.chronik dt {
+	font: 700 1.9rem/1.1 var(--schrift-titel);
+}
+
+.chronik dd {
+	margin: 0;
+}
+
+.personen {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 28px 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.personen li {
+	padding-top: 14px;
+	border-top: 3px solid var(--tinte);
+}
+
+.personen strong {
+	display: block;
+	font: 700 1.3rem/1.25 var(--schrift-titel);
+}
+
+.gross {
+	font: 700 clamp(1.35rem, 2.6vw, 1.9rem)/1.35 var(--schrift-titel);
+	overflow-wrap: anywhere;
+}
+
+.fliesstext h2 {
+	margin-top: 40px;
+	margin-bottom: 10px;
+	font-size: 1.5rem;
+}
+
+.fliesstext h2:first-child {
+	margin-top: 0;
+}
+
+.fliesstext p + p {
+	margin-top: 12px;
+}
+
+/* ---------- Fußzeile ---------- */
+.fuss {
+	display: grid;
+	grid-template-columns: 1.4fr 1fr 1fr;
+	gap: 32px;
+	background: var(--tinte);
+	color: #f3ebe0;
+	padding-block: 48px;
+}
+
+.fuss a {
+	color: #fff;
+}
+
+.fuss ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fuss li a {
+	display: inline-block;
+	padding-block: 6px;
+}
+
+.fuss strong {
+	display: block;
+	margin-bottom: 8px;
+	font: 700 1.2rem/1.3 var(--schrift-titel);
+}
+
+.fuss .beispiel {
+	grid-column: 1 / -1;
+	max-width: none;
+	padding-top: 20px;
+	border-top: 1px solid #5b5146;
+	font-size: 0.9375rem;
+}
+
+/* ---------- Kleinere Bildschirme ---------- */
+@media (max-width: 1020px) {
+	.woche {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 28px 20px;
+	}
+	.preise {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.termine-gross li {
+		grid-template-columns: 130px minmax(0, 1fr);
+	}
+	.termine-gross li > p {
+		grid-column: 2;
+	}
+}
+
+@media (max-width: 860px) {
+	/* Ohne JavaScript bleibt das Menü sichtbar, mit JavaScript klappt es ein. */
+	.kopf {
+		flex-wrap: wrap;
+		gap: 0 24px;
+		padding-block: 8px;
+	}
+	.js .menueknopf {
+		display: block;
+	}
+	.navi {
+		flex-basis: 100%;
+	}
+	.js .navi:not(.auf) {
+		display: none;
+	}
+	.navi ul {
+		flex-direction: column;
+		gap: 0;
+		padding-block: 8px;
+	}
+	.navi li {
+		border-top: 1px solid var(--trennlinie);
+	}
+	.navi a[aria-current] {
+		box-shadow: none;
+		color: var(--akzent);
+	}
+}
+
+@media (max-width: 680px) {
+	.zwei,
+	.sportart,
+	.fuss {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.aufmacher {
+		display: block;
+		min-height: 0;
+		padding-inline: 0;
+	}
+	.aufmacher img {
+		position: static;
+		width: 100%;
+		height: 62vw;
+	}
+	.aufmacher-text {
+		width: auto;
+		padding: 28px var(--rand) 44px;
+	}
+	.felder {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.felder li,
+	.felder li:nth-child(-n + 2) {
+		grid-column: auto;
+	}
+	.woche,
+	.personen {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.termine li,
+	.termine-gross li {
+		grid-template-columns: 76px minmax(0, 1fr);
+		gap: 12px 16px;
+	}
+	.termine h3 {
+		font-size: 1.15rem;
+	}
+	.termine-gross .datum b {
+		font-size: 2.5rem;
+	}
+	.zeilen li {
+		grid-template-columns: 7.4em minmax(0, 1fr);
+	}
+}
+
+@media print {
+	.kopf,
+	.filter,
+	.knoepfe,
+	.fuss {
+		display: none;
+	}
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 440 240" preserveAspectRatio="xMidYMid slice" role="img">
+<title>Bodenfläche für das Turnen, 12 mal 12 Meter</title>
+<defs>
+<pattern id="holz" width="46" height="150" patternUnits="userSpaceOnUse">
+<path fill="#e3ad6c" d="M0 0H46V150H0Z"/><path fill="#dda25d" d="M0 0H11.5V96H0ZM23 40H34.5V150H23Z"/><path fill="#e9b87b" d="M11.5 62H23V150H11.5ZM34.5 0H46V70H34.5Z"/>
+<path stroke="#5e340a" stroke-opacity=".16" stroke-width=".5" d="M0 0V150M11.5 0V150M23 0V150M34.5 0V150M0 96H11.5M23 40H34.5M11.5 62H23M34.5 70H46"/></pattern>
+</defs>
+<path fill="url(#holz)" d="M-120 -120H520V320H-120Z"/>
+<path fill="#5e340a" fill-opacity=".28" d="M144 45H266V166H144Z"/><path fill="#7a2e8e" d="M140 40H260V160H140Z"/>
+<g fill="none" stroke="#7a2e8e" stroke-width="3">
+<path stroke="#fff" stroke-width="2" d="M150 50H250V150H150Z"/>
+</g>
+</svg>

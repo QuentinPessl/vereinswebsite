@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 440 240" preserveAspectRatio="xMidYMid slice" role="img">
+<title>Basketballfeld, 28 mal 15 Meter</title>
+<defs>
+<pattern id="holz" width="46" height="150" patternUnits="userSpaceOnUse">
+<path fill="#e3ad6c" d="M0 0H46V150H0Z"/><path fill="#dda25d" d="M0 0H11.5V96H0ZM23 40H34.5V150H23Z"/><path fill="#e9b87b" d="M11.5 62H23V150H11.5ZM34.5 0H46V70H34.5Z"/>
+<path stroke="#5e340a" stroke-opacity=".16" stroke-width=".5" d="M0 0V150M11.5 0V150M23 0V150M34.5 0V150M0 96H11.5M23 40H34.5M11.5 62H23M34.5 70H46"/></pattern>
+</defs>
+<path fill="url(#holz)" d="M-120 -120H520V320H-120Z"/>
+<g fill="none" stroke="#17130f" stroke-width="3">
+<path d="M60 25H340V175H60ZM200 25V175"/><circle cx="200" cy="100" r="18"/>
+<path d="M60 75.5H118V124.5H60M118 82A18 18 0 0 1 118 118M340 75.5H282V124.5H340M282 82A18 18 0 0 0 282 118"/>
+<path d="M60 34H89.9A67.5 67.5 0 0 1 89.9 166H60M340 34H310.1A67.5 67.5 0 0 0 310.1 166H340"/>
+</g>
+</svg>

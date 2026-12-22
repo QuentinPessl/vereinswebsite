@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de-AT">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Sport und Trainingszeiten | TV Brunnfeld</title>
+		<meta name="description" content="Trainingsplan des TV Brunnfeld nach Sportart und Alter, dazu alle Sportarten im Überblick." />
+		<link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="css/style.css" />
+		<script>
+			document.documentElement.classList.add('js');
+		</script>
+		<script src="js/daten.js" defer></script>
+		<script src="js/main.js" defer></script>
+	</head>
+	<body>
+		<a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+		<header class="kopf">
+			<a class="marke" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40" />TV Brunnfeld</a>
+			<button class="menueknopf" type="button" aria-expanded="false" aria-controls="navi">Menü</button>
+			<nav class="navi" id="navi" aria-label="Hauptmenü">
+				<ul>
+					<li><a href="sport.html" aria-current="page">Sport</a></li>
+					<li><a href="termine.html">Termine</a></li>
+					<li><a href="verein.html">Verein</a></li>
+					<li><a href="mitglied.html">Mitglied werden</a></li>
+					<li><a href="kontakt.html">Kontakt</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main id="inhalt">
+			<div class="band parkett titelband">
+				<h1>Sport und Trainingszeiten</h1>
+				<p>Such dir eine Gruppe aus und komm vorbei. Für die ersten zwei Trainings brauchst du keine Anmeldung.</p>
+			</div>
+
+			<section class="band parkett" data-trainingsplan>
+				<h2>Trainingsplan</h2>
+				<noscript><p>Für diese Übersicht muss JavaScript eingeschaltet sein. Auskunft gibt es auch unter <a href="tel:+435550100">+43 555 01 00</a>.</p></noscript>
+				<div class="filter">
+					<fieldset>
+						<legend>Sportart</legend>
+						<div class="auswahl" data-filter="sport"></div>
+					</fieldset>
+					<fieldset>
+						<legend>Alter</legend>
+						<div class="auswahl" data-filter="stufe"></div>
+					</fieldset>
+				</div>
+				<p aria-live="polite" data-anzahl-training></p>
+				<div class="woche"></div>
+				<p class="abstand leise">In den Schulferien ist kein Training.</p>
+			</section>
+
+			<section class="band">
+				<h2>Die Sportarten</h2>
+				<article class="sportart" id="handball">
+					<img src="img/feld-handball.svg" alt="Handballfeld von oben" width="440" height="240" />
+					<div>
+						<h3>Handball</h3>
+						<p>Bei den Minis geht es ums Fangen, Werfen und Laufen. Ab der U11 spielen wir in der Regionalliga mit, mit Heimspielen an Samstagen in der eigenen Halle.</p>
+						<p><strong>Mitbringen:</strong> Hallenschuhe mit heller Sohle, Trinkflasche. Bälle und Harz-Ersatz haben wir.</p>
+					</div>
+				</article>
+				<article class="sportart" id="turnen">
+					<img src="img/feld-turnen.svg" alt="Violette Bodenfläche für das Turnen" width="440" height="240" />
+					<div>
+						<h3>Turnen</h3>
+						<p>Boden, Reck, Barren, Balken und Sprung. Wer möchte, startet bei Wettkämpfen. Wer nicht möchte, turnt einfach mit. „Fit und beweglich“ ist unsere Gruppe ab 50.</p>
+						<p><strong>Mitbringen:</strong> Bequeme Kleidung, Gymnastikpatschen oder barfuß, lange Haare zusammengebunden.</p>
+					</div>
+				</article>
+				<article class="sportart" id="basketball">
+					<img src="img/feld-basketball.svg" alt="Basketballfeld von oben" width="440" height="240" />
+					<div>
+						<h3>Basketball</h3>
+						<p>In U12 und U14 stehen Dribbeln, Passen und viel Spielzeit am Programm. Die Hobbyrunde am Mittwoch spielt ohne Liga, dafür mit vollem Einsatz.</p>
+						<p><strong>Mitbringen:</strong> Hallenschuhe, die den Knöchel stützen, und ein helles und ein dunkles Leiberl.</p>
+					</div>
+				</article>
+				<article class="sportart" id="volleyball">
+					<img src="img/feld-volleyball.svg" alt="Volleyballfeld von oben" width="440" height="240" />
+					<div>
+						<h3>Volleyball</h3>
+						<p>Die Jugend trainiert zweimal pro Woche. Die Damen spielen in der Landesliga, und die Mixed-Gruppe am Freitag nimmt jederzeit neue Leute auf.</p>
+						<p><strong>Mitbringen:</strong> Hallenschuhe, Knieschoner sind empfehlenswert. Leihschoner liegen in der Halle.</p>
+					</div>
+				</article>
+				<article class="sportart" id="badminton">
+					<img src="img/feld-badminton.svg" alt="Badmintonfeld von oben" width="440" height="240" />
+					<div>
+						<h3>Badminton</h3>
+						<p>Drei Felder, Einzel und Doppel. Am Dienstag wird frei gespielt, am Mittwoch lernt die Jugend Technik und Laufwege.</p>
+						<p><strong>Mitbringen:</strong> Hallenschuhe. Schläger kannst du dir in den ersten Wochen ausborgen.</p>
+					</div>
+				</article>
+			</section>
+		</main>
+
+		<footer class="band fuss">
+			<div>
+				<strong>Turnverein Brunnfeld</strong>
+				Sporthalle am Auweg<br />
+				Auweg 4, 4999 Brunnfeld
+			</div>
+			<div>
+				<strong>Kontakt</strong>
+				<ul>
+					<li><a href="mailto:office@tv-brunnfeld.example">office@tv-brunnfeld.example</a></li>
+					<li><a href="tel:+435550100">+43 555 01 00</a></li>
+				</ul>
+			</div>
+			<div>
+				<strong>Rechtliches</strong>
+				<ul>
+					<li><a href="impressum.html">Impressum</a></li>
+					<li><a href="datenschutz.html">Datenschutz</a></li>
+				</ul>
+			</div>
+			<p class="beispiel">Beispielwebsite: Verein, Personen, Termine und Preise sind erfunden.</p>
+		</footer>
+	</body>
+</html>
